@@ -58,7 +58,8 @@ Present findings in a clear table with the following columns:
 - Description (Verwendungszweck)
 - Counterparty (Zahlungsbeteiligter)
 - Asset (Konto)
-- Source file ( don't truncate path of file! This is direct citation of the found data and needs to be fully identifiable )
+- Source file ( don't truncate path of file! This is direct citation of the found data and needs to
+  be fully identifiable )
 
 Save the output as a markdown formatted file ( `<current-timestamp>_<topic>.md` )
 in current working directory.

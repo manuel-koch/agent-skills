@@ -77,10 +77,12 @@ directory (or the user's active project directory) that matches the current topi
 **If a relevant file exists:**
 
 1. Read its contents.
+
 2. Present the user with a brief summary:
    - Which products were compared
    - Date of the research (if noted in the file)
    - The previous recommendation or conclusion
+
 3. Ask the user explicitly using this wording:
 
    ```text
