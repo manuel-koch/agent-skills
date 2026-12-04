@@ -9,13 +9,27 @@ informed:                   <!-- VALID: a key present with no value (empty) is c
 # A markdown ADR template <!-- The title of the ADR, will be used in lowercase-dash-pattern for the filename too -->
 
 <!--
-Include the applicable line(s) — an ADR in the middle of a supersession chain
-may include both; omit all lines if this ADR has no supersession relationship.
+Include the applicable relationship note(s) directly below the title, in the
+order shown. An ADR may have multiple notes and may repeat a note for multiple
+related ADRs. For supersession, use only the back-reference appropriate to the
+replacement's status. For a supplement, link both ADRs even while the supplement
+is draft, proposed, or rejected; follow the linked ADR to see its status.
+Omit notes that do not apply. Resolve paths relative to this ADR, including
+links across folders. Do not duplicate these relationship links in the "Links" section.
 -->
-Superseded by
-[ADR-XXXX](./xxxx-superseding-adr-name.md). <!-- Use when this ADR was superseded by a newer one -->
-Supersedes
-[ADR-XXXX](./xxxx-superseded-adr-name.md). <!-- Use when this ADR supersedes an older one -->
+Superseded by [ADR-XXXX](./xxxx-superseding-adr-name.md). <!-- Use when this ADR was superseded by a newer one -->
+
+Proposes to supersede [ADR-XXXX](./xxxx-original-adr-name.md). <!-- Use when this replacement is draft or proposed -->
+
+Supersedes [ADR-XXXX](./xxxx-original-adr-name.md). <!-- Use when this replacement was accepted, including if later deprecated or superseded -->
+
+Proposed to supersede [ADR-XXXX](./xxxx-original-adr-name.md). <!-- Use when this replacement was rejected -->
+
+Supplements [ADR-XXXX](./xxxx-base-adr-name.md). <!-- Use when this ADR supplements the linked ADR -->
+
+Supplemented by [ADR-YYYY](./yyyy-supplement-adr-name.md). <!-- Use when the linked ADR supplements this ADR -->
+
+<!-- All sections below are required unless marked optional. -->
 
 ## Context and Problem Statement
 
@@ -108,8 +122,9 @@ with real arguments.
 ## Links <!-- optional -->
 
 <!--
-Add further external or internal links here — entries below are examples,
-do NOT copy them; replace with real links or omit this entire section if none.
+Add further external or internal links here. Relationship notes belong below
+the title; do not duplicate them here. Entries below are examples, do NOT copy
+them; replace with real links or omit this entire section if none.
 -->
 * [foo](https://hello.world.com)
 * ...

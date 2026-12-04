@@ -24,6 +24,8 @@ description: Write and maintain Architecture Decision Records (ADRs) following b
 - New ADR filenames use a number greater than any existing ADR in the current folder
 - ADR can be placed in a topic-related subfolder under the project directory
   `/docs/decisions/<topic-sub-folder>`
+- This skill is the authority for ADR rules; `architecture-decision-record-review` applies those
+  rules when validating ADRs
 - The template used by this skill is at [ADR template](./references/0000-a-markdown-adr-template.md)
   — this is the sole authoritative template; use it for all structure and formatting decisions
   - This skill's template is based on
@@ -83,12 +85,10 @@ description: Write and maintain Architecture Decision Records (ADRs) following b
   - if there was nobody informed, leave the property empty in the front-matter
   - the key must be present in the front-matter even when empty; a missing key is a low-priority
     finding, an empty value is not
-- Ensure that the structure of the ADR contains the main topics in the following order (see the
-  skill's ADR template as a reference)
+- Ensure that the ADR contains the following main topics in order. The skill's ADR template is
+  authoritative for structure, relationship link placement, and formatting:
   - **Title** (required)
-  - If the ADR has been superseded, place the "Superseded by" note here incl. a link to the new ADR
-  - If this ADR supersedes another, place the "Supersedes" note here incl. a link to the original
-    ADR
+  - **Supersession and supplement notes** (when applicable, including links to the related ADRs)
   - **Context and Problem Statement** (required)
   - **Decision Drivers** (optional)
   - **Considered Options** (required)
@@ -97,12 +97,15 @@ description: Write and maintain Architecture Decision Records (ADRs) following b
   - **Confirmation** (required)
   - **Pros and Cons of the Options** (required)
   - **More Information** (optional)
-  - **Links** (optional)
+  - **Links** (optional; includes supplement links when applicable)
 - Optional sections must only be included when they have meaningful content — omit them entirely
   otherwise
 - When reviewing an ADR, check whether other ADRs in the project are clearly related (same system
-  component, direct dependency, or supersession chain); if the `Links` section is absent and such
-  ADRs exist, report this as a low-priority finding and list which ADRs should be linked
+  component, direct dependency, or supersession chain). If the `Links` section is absent and any
+  related ADRs are not already linked by a valid typed relationship link elsewhere in the ADR,
+  report a low-priority finding and list those ADRs. A valid typed link, such as a
+  supersession/supplementing note, must not be duplicated in `Links`. Do not require the
+  unchanged original to link back to a draft, proposed, or rejected replacement
 - When reviewing an ADR, check the project's Markdown linter configuration (e.g. `.rumdl.toml`,
   `.markdownlint.json`, or a comparable config file from tools like `rumdl` or `markdownlint`) from
   the repo root (if present) and flag any violations of the configured rules that can be detected by
@@ -125,36 +128,82 @@ The correct approach depends on the current status of the ADR being changed.
 When editing in-place: update the content directly and adjust the `date` field to today's date if
 the status changes. No new file is created.
 
-**Create a new superseding ADR** (the ADR has been formally committed to):
+**Create a new ADR** when introducing a new decision or supplementing or revising an existing,
+formally committed ADR:
 
 | Status | Rationale |
 |---|---|
-| `accepted` | The decision is in effect and part of the auditable record — in-place edits would silently destroy traceability |
+| `accepted` | The decision is in effect and part of the auditable record — in-place decision edits would silently destroy traceability |
 | `deprecated` | Was previously accepted; its history must remain intact |
-| `superseded by ADR-XXXX` | Historical record — content must not be changed; create a new ADR if the superseding decision itself needs revision |
+| `superseded by ADR-XXXX` | Historical record — content must not be changed except to add a relationship link; create a new ADR if the superseding decision itself needs revision |
 
-When a new ADR supersedes an accepted or deprecated one, apply the following steps:
+Choose the relationship according to the intended change:
 
-1. **Create the new ADR** with the next available number and status `draft`.
-   Include a back-reference link in the document body directly below the title heading:
+- **Supplement**: add a compatible decision without replacing or changing the base decision. Each
+  ADR retains its own status; a supplement does not change the base's status or effective decision.
+- **Supersede**: replace an accepted or deprecated decision. An intent to supersede does not take
+  effect until the replacement is explicitly accepted. To revise an already superseded decision,
+  follow its supersession chain and address the decision that needs revision, not the historical
+  ADR.
 
-   ```text
-   Supersedes [ADR-XXXX](./XXXX-original-adr-name.md).
-   ```
+Identify each related ADR by its relative file path, not its number alone: numbers can be reused in
+other folders. Resolve each link relative to the ADR containing it, including across folders; the
+`ADR-XXXX` link text and status number must match the linked file's number.
 
-2. **Update the original ADR**: change its status to `superseded by ADR-YYYY` and update the `date`
-   field to today's date (the date the supersession takes effect). Add a forward-reference link in
-   the document body directly below the title heading:
+#### Supplementing an ADR
 
-   ```text
-   Superseded by [ADR-YYYY](./YYYY-new-adr-name.md).
-   ```
+1. Create a new ADR in `draft` with the next available number in its folder. Explain in its
+   context or decision outcome what it adds and identify the base decision. Add a `Supplements`
+   link to the base ADR directly below the title as shown in the template. Promptly add the
+   reciprocal `Supplemented by` link below the base ADR's title; do not wait for acceptance.
+2. Do not change the base ADR's status, status date, decision, or other content; adding the link is
+   the only change to the base. The supplement has its own status and date, and its status is
+   visible by following the link. Do not introduce a new status or encode the supplement's status
+   in the base link. Rejection of the supplement does not change the base decision.
+3. Check that the supplement is compatible with the base and other referenced ADRs. If it would
+   replace or contradict the base decision, resolve the conflict or use supersession instead; do
+   not present a conflicting decision as additive.
 
-   Do not alter any other content of the original ADR — its historical record must remain intact.
-3. **Consistency check**: check whether all ADRs referenced by the new ADR contain inconsistencies
-   or contradict it.
-4. Only promote the new ADR from `draft` to `accepted` on explicit instruction to do so.
-5. When promoting an ADR to a terminal status (`rejected`, `accepted`, or `deprecated`), ensure that
-   markdown front-matter **decision-makers** has real names of persons or teams instead of any
-   placeholder value (e.g. "FIXME", "TODO", "to be defined"). The `proposed` status does not require
-   this check — the decision has not yet been made and deciders may not be known.
+#### Superseding an ADR
+
+1. Create a new ADR in `draft` with the next available number in its folder. Add the template's
+   `Proposes to supersede` note linking to the original. While the replacement is `draft` or
+   `proposed`, leave the original's status, date, and content unchanged. The original decision
+   remains in effect if it is accepted.
+2. Only on explicit instruction to accept the replacement: change its status to `accepted` and its
+   status date to today's date; change its note to `Supersedes`. Change the original's status to
+   `superseded by ADR-YYYY`, update its status date to today's date, and add the template's
+   `Superseded by` forward-reference. Do not alter any other content of the original.
+3. If the replacement is rejected, update its status and status date, change its note to
+   `Proposed to supersede` for traceability, and leave the original's status, date, and content
+   untouched.
+
+For both relationships:
+
+- Check the new ADR and all referenced ADRs for inconsistencies or contradictions. A proposed
+  replacement may intentionally differ from the original, but it does not change the original's
+  status before acceptance. Resolve unintended conflicts and report any remaining conflicts.
+- Only accept a new ADR on explicit instruction. When changing an ADR's status, update its `date`
+  to the date of the status change. When changing an ADR to a terminal status, ensure its
+  front-matter `decision-makers` contains real names of persons or teams instead of placeholders.
+  The `proposed` status does not require this check.
+- After writing or modifying ADRs, invoke `architecture-decision-record-review` for each affected
+  ADR, including both ends when both are changed. If an ID is ambiguous across folders, invoke the
+  review without a target so it reviews all ADRs rather than guessing by number.
+
+When reviewing a supplement relationship, verify that each relative link resolves to the intended
+ADR and has the reciprocal typed link back to the same file. A supplement note outside the position
+specified by the template is a low-priority structural finding, not a missing relationship; preserve
+it and propose moving it below the title. Report missing, broken, mismatched, non-reciprocal, or
+incompatible relationships as findings; use low priority for link issues and WIP contradictions, and
+high priority for contradictions between accepted decisions.
+If a base is later superseded or deprecated, preserve its historical supplement links; check each
+supplement independently and flag conflicts with any currently accepted replacement.
+
+When reviewing a supersession relationship, verify that notes match the replacement's status and
+that the linked original has not been superseded by a draft, proposed, or rejected replacement.
+For a completed supersession, verify that the original's status number matches its forward-reference
+and that the forward- and back-references resolve to one another by relative path, including across
+folders. Follow supersession links to detect cycles and report missing or ambiguous targets rather
+than guessing. Report broken, mismatched, or missing links, cycles, and premature supersession as
+low-priority findings.

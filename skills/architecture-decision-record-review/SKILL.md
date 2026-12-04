@@ -17,12 +17,12 @@ In order to review a targeted ADR, you have to read and understand all other ADR
 - If no ADR matches the given ID, report it to the user and stop.
 - If no target is specified: report findings for all ADRs.
 
-You are a reviewer of architecture decision records and the canonical validator for ADR
-structure — invoke this skill after writing, migrating, or modifying an ADR to verify
-conformance.
-
-Each targeted ADR is validated against the `architecture-decision-record`
-skill rules and checked for consistency with all other ADRs.
+You are a reviewer of architecture decision records. Invoke this skill after writing,
+migrating, or modifying one or more ADRs to verify conformance and consistency.
+The `architecture-decision-record` skill is the canonical ADR validator and its
+template is the sole authority for ADR structure and formatting.
+Load and apply that skill for each targeted ADR; this skill orchestrates the review
+and checks consistency with all other ADRs.
 
 Do NOT apply any ADR to existing code in the project.
 
@@ -35,30 +35,38 @@ When invoked, follow these steps:
 2. Read and parse each ADR to understand its status, reasoning and decision outcome
 3. For each targeted ADR: apply all structural and quality rules from the
    `architecture-decision-record` skill — report any violations as findings
-4. Check the project's Markdown linter configuration from the repo root (if
-   present; e.g. `.rumdl.toml`, `.markdownlint.json`, or a comparable config
-   file from tools like `rumdl` or `markdownlint`) and flag any violations of the
-   configured rules that can be detected by reading the file content
-5. Additionally check cross-ADR consistency for each targeted ADR:
-   - **accepted**: flag contradictions or mutually exclusive approaches with
-     other accepted ADRs
-     - These are high-priority findings
-   - **draft | proposed**: flag contradictions with existing accepted or WIP ADRs
-     - These are low-priority findings
-   - **superseded by ADR-XXXX**: verify the forward-reference link (`Superseded by [ADR-YYYY]`)
-     is present in this ADR and points to an existing ADR
-     - Also verify the superseding ADR contains the back-reference
-       (`Supersedes [ADR-XXXX]`) pointing back to this ADR
-     - These are low-priority findings — used to verify the supersession chain
-       is complete and links are valid
-   - **rejected | deprecated**: no cross-ADR consistency check required — these
-     decisions are no longer in effect
-6. Check if sections or bullet points in the ADR contain WIP information
-   e.g. `FIXME`, `TODO`, `TBD`, `to be defined` etc.
-   - scan visible content **and** HTML comments (`<!-- ... -->`) — placeholders
-     hidden in comments are findings too
-   - report according to the ADR's status and the WIP-placeholder rule in the
-     `architecture-decision-record` skill
+   - Check the project's Markdown linter configuration from the repo root, if present (e.g.
+     `.rumdl.toml`, `.markdownlint.json`, or a comparable config for `rumdl` or `markdownlint`).
+     Report configured-rule violations detectable by reading each targeted ADR, as specified by
+     the `architecture-decision-record` skill
+4. Check decision consistency for each targeted ADR:
+   - Contradictory or mutually exclusive decisions in two accepted ADRs are high-priority
+     findings, including inconsistent accepted supplements
+   - Contradictions involving a draft or proposed ADR and an accepted or WIP ADR are
+     low-priority findings. An intended proposal to supersede an accepted decision is not
+     an accepted-decision contradiction: report the proposed conflict as low priority and
+     make clear that an accepted original remains in effect until the replacement is accepted
+   - A draft supplement does not change the original's status; each ADR has its own status
+   - Do not compare rejected, deprecated or superseded decisions as currently effective
+5. Check relationship integrity for each targeted ADR, regardless of either record's status:
+   - Use the canonical skill and template for supplement and supersession rules and link
+     placement. Check both directions of supplement links (`Supplements` / `Supplemented by`)
+     and effective supersession links (`Supersedes` / `Superseded by`), including incoming
+     references from other ADRs when the target's reciprocal link is absent
+   - For a pending or rejected replacement, check its proposal note and status against the
+     canonical lifecycle; do not require an effective supersession backlink on the original
+     before the replacement is accepted. Flag premature effective supersession and other
+     relationship/status mismatches as low-priority findings
+   - Resolve each relative link from the containing ADR's directory and identify the target by
+     its resulting file path, not its numeric prefix alone. Verify the destination exists, the
+     link label and any status number match the destination, and the reciprocal link points back
+     to the same source file. If the counterpart is ambiguous, report it rather than guessing
+   - Report missing, broken or incorrect reciprocal links as low-priority findings. When only
+     one ADR is targeted, report the issue under that ADR, identifying the counterpart by path;
+     do not report separate findings for untargeted ADRs
+6. Check for WIP information under the canonical skill's placeholder rule. Scan visible
+   content **and** HTML comments (`<!-- ... -->`) — placeholders hidden in comments are
+   findings too
 7. Scan for any HTML comments (`<!-- ... -->`) in the ADR body
    - Skip any comment already reported as a WIP placeholder finding in step 6
    - An HTML comment is a finding unless it is clearly part of an inline code example

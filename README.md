@@ -4,14 +4,14 @@
 
 **[architecture-decision-record](./skills/architecture-decision-record/SKILL.md)** guides AI in
 writing and maintaining Architecture Decision Records (ADRs) using a customised MADR bare template.
-Covers the full ADR lifecycle: creating, updating, superseding, and status transitions. Defines slug
-rules, front-matter fields, section structure, and quality rules. Acts as the sole authoritative
-reference for ADR format — all other ADR skills defer to it.
+Covers the ADR lifecycle: creating, updating, supplementing, superseding, and status transitions.
+Defines slug rules, front-matter fields, section structure, and quality rules. All other ADR skills
+defer to it as the authoritative reference.
 
 **[architecture-decision-record-review](./skills/architecture-decision-record-review/SKILL.md)**
 reviews ADRs for structural conformance to the `architecture-decision-record` skill template and for
 cross-ADR consistency. Can target a specific ADR by number or sub-folder, or review all ADRs at
-once. Checks WIP placeholders, HTML comments, markdownlint rules, and supersession chain integrity.
+once. Checks WIP placeholders, HTML comments, markdownlint rules, and ADR relationship integrity.
 Reports findings per ADR with `[high]`/`[low]` severity, separated by `---`.
 
 **[architecture-decision-record-review-code](./skills/architecture-decision-record-review-code/SKILL.md)**
