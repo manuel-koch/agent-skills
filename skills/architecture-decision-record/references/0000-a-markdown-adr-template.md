@@ -1,9 +1,9 @@
 ---
 status: <STATUS>            <!-- possible values = (draft | proposed | rejected | accepted | deprecated | superseded by ADR-XXXX ), this is just the status, superseded link will be added to the content of the ADR right below the title, "draft" and "proposed" are WIP states -->
 date: <YEAR>-<MONTH>-<DAY>  <!-- date of status change -->
-decision-makers: to be defined  <!-- for WIP statuses (draft, proposed): "to be defined" is the recommended placeholder, or leave empty — both are acceptable; for terminal statuses (rejected, accepted, deprecated, superseded): must contain real names of persons or teams -->
-consulted:                  <!-- VALID: a key present with no value (empty) is correct when nobody was consulted — do NOT flag an empty value as a missing key; only flag when the key itself is absent from the front-matter. This key MUST always be present in the front-matter, even when empty. -->
-informed:                   <!-- VALID: a key present with no value (empty) is correct when nobody was informed — do NOT flag an empty value as a missing key; only flag when the key itself is absent from the front-matter. This key MUST always be present in the front-matter, even when empty. -->
+decision-makers: to be defined  <!-- for WIP statuses (draft, proposed), "to be defined" is the recommended placeholder; leaving it empty is also acceptable. For terminal statuses (rejected, accepted, deprecated, superseded), include real names of persons or teams. -->
+consulted:                  <!-- VALID: leave the value empty when nobody was consulted. Do NOT flag an empty value as a missing key; flag it only when the key itself is absent from the front-matter. This key MUST always be present, even when empty. -->
+informed:                   <!-- VALID: leave the value empty when nobody was informed. Do NOT flag an empty value as a missing key; flag it only when the key itself is absent from the front-matter. This key MUST always be present, even when empty. -->
 ---
 
 # A markdown ADR template <!-- The title of the ADR, will be used in lowercase-dash-pattern for the filename too -->
@@ -38,8 +38,8 @@ Supplemented by [ADR-YYYY](./yyyy-supplement-adr-name.md). <!-- Use when the lin
 ## Decision Drivers <!-- optional -->
 
 <!--
-Bullets below are examples — replace with real drivers,
-or omit this entire section if none.
+Replace the example bullets below with real drivers,
+or omit this section if there are none.
 -->
 * e.g. performance or scalability requirement
 * e.g. financial or regulatory requirement
@@ -48,8 +48,8 @@ or omit this entire section if none.
 ## Considered Options
 
 <!--
-Option names below are examples — replace them with the real option names for this ADR.
-Option names should just contain plain text and not be formatted in any way ( e.g no markdown links )!
+Replace the example option names below with the real option names for this ADR.
+Option names should be plain text, without formatting such as Markdown links.
 -->
 * Do foo bar on weekdays
 * Do it on a daily basis
@@ -57,7 +57,7 @@ Option names should just contain plain text and not be formatted in any way ( e.
 ## Decision Outcome
 
 <!--
-"Do foo bar on weekdays" below is an example — replace with the actual
+Replace the example "Do foo bar on weekdays" below with the actual
 chosen option name, verbatim from Considered Options.
 -->
 Chosen option: **Do foo bar on weekdays**
@@ -67,9 +67,9 @@ Chosen option: **Do foo bar on weekdays**
 ## Consequences
 
 <!--
-List consequences as "Good/Neutral/Bad, because ..." bullet points — include only
-the types that apply; not all three are required. Bullets below are structural
-starters, do NOT copy them; complete each "because" with a real consequence.
+List consequences as "Good/Neutral/Bad, because ..." bullet points. Include only
+the types that apply; not all three are required. The bullets below are structural
+starters. Do NOT copy them; complete each "because" with a real consequence.
 -->
 * Good, because ...
 * Neutral, because ...
@@ -93,22 +93,22 @@ Include only the types that apply per option; not all (Good/Neutral/Bad) are req
 Each option sub-heading may optionally include a short description before its bullets.
 -->
 
-### Do foo bar on weekdays <!-- example heading — replace with the actual option name from Considered Options -->
+### Do foo bar on weekdays <!-- example heading; replace with the actual option name from Considered Options -->
 
 <!--
-Provide a short description, example, or reference for this option —
-bullets below are examples, do NOT copy them; replace {argument x} stubs
+Provide a short description, example, or reference for this option.
+The bullets below are examples. Do NOT copy them; replace {argument x} stubs
 with real arguments.
 -->
 * Good, because {argument a}
 * Neutral, because {argument b}
 * Bad, because {argument c}
 
-### Do it on a daily basis <!-- example heading — replace with the actual option name from Considered Options -->
+### Do it on a daily basis <!-- example heading; replace with the actual option name from Considered Options -->
 
 <!--
-Provide a short description, example, or reference for this option —
-bullets below are examples, do NOT copy them; replace {argument x} stubs
+Provide a short description, example, or reference for this option.
+The bullets below are examples. Do NOT copy them; replace {argument x} stubs
 with real arguments.
 -->
 * Good, because {argument d}

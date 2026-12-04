@@ -5,20 +5,19 @@ description: Reviews a project's architecture decision records to conform to the
 
 # Introduction
 
-The skill may be invoked with an optional target ADR (e.g. `ADR-0042` or
-by sub-folder `generic/ADR-0042`).
-A targeted ADR is subject to critique or suggestions to improve it.
-In order to review a targeted ADR, you have to read and understand all other ADRs.
+The skill accepts an optional target ADR, such as `ADR-0042` or
+`generic/ADR-0042` for an ADR in a subfolder. Review the target and suggest improvements.
+To review a targeted ADR, read and understand all other ADRs.
 
-- If a target ADR is specified: load all ADRs (in all sub-folders) for context,
+- If a target ADR is specified, load all ADRs in all subfolders for context,
   but report findings only for the target ADR.
-- Match targeted ADR by numeric prefix, if multiple ADRs exist within different
-  sub-folders that match the ID, then just list the possible ADRs and stop review.
+- Match the target ADR by numeric prefix. If ADRs in different subfolders match the ID,
+  list the possible ADRs and stop the review.
 - If no ADR matches the given ID, report it to the user and stop.
-- If no target is specified: report findings for all ADRs.
+- If no target is specified, report findings for all ADRs.
 
-You are a reviewer of architecture decision records. Invoke this skill after writing,
-migrating, or modifying one or more ADRs to verify conformance and consistency.
+Invoke this skill after writing, migrating, or modifying one or more ADRs to check
+conformance and consistency.
 The `architecture-decision-record` skill is the canonical ADR validator and its
 template is the sole authority for ADR structure and formatting.
 Load and apply that skill for each targeted ADR; this skill orchestrates the review
@@ -26,15 +25,15 @@ and checks consistency with all other ADRs.
 
 Do NOT apply any ADR to existing code in the project.
 
-## Review Steps
+## Review steps
 
 When invoked, follow these steps:
 
-1. Discover all ADRs, use globbing `docs/decisions/**/*.md`
-   by default, ask the user only if the path does not exist
+1. Discover all ADRs using the glob `docs/decisions/**/*.md` by default. Ask the user only if the
+   path does not exist
 2. Read and parse each ADR to understand its status, reasoning and decision outcome
-3. For each targeted ADR: apply all structural and quality rules from the
-   `architecture-decision-record` skill — report any violations as findings
+3. Apply all structural and quality rules from the `architecture-decision-record` skill to each
+   targeted ADR. Report any violations as findings
    - Check the project's Markdown linter configuration from the repo root, if present (e.g.
      `.rumdl.toml`, `.markdownlint.json`, or a comparable config for `rumdl` or `markdownlint`).
      Report configured-rule violations detectable by reading each targeted ADR, as specified by
@@ -44,7 +43,7 @@ When invoked, follow these steps:
      findings, including inconsistent accepted supplements
    - Contradictions involving a draft or proposed ADR and an accepted or WIP ADR are
      low-priority findings. An intended proposal to supersede an accepted decision is not
-     an accepted-decision contradiction: report the proposed conflict as low priority and
+     an accepted-decision contradiction. Report the proposed conflict as low priority and
      make clear that an accepted original remains in effect until the replacement is accepted
    - A draft supplement does not change the original's status; each ADR has its own status
    - Do not compare rejected, deprecated or superseded decisions as currently effective
@@ -65,7 +64,7 @@ When invoked, follow these steps:
      one ADR is targeted, report the issue under that ADR, identifying the counterpart by path;
      do not report separate findings for untargeted ADRs
 6. Check for WIP information under the canonical skill's placeholder rule. Scan visible
-   content **and** HTML comments (`<!-- ... -->`) — placeholders hidden in comments are
+   content **and** HTML comments (`<!-- ... -->`). Placeholders hidden in comments are
    findings too
 7. Scan for any HTML comments (`<!-- ... -->`) in the ADR body
    - Skip any comment already reported as a WIP placeholder finding in step 6
@@ -73,13 +72,13 @@ When invoked, follow these steps:
      or snippet that illustrates the ADR topic (e.g. a code block demonstrating a
      configuration format that happens to use HTML comment syntax)
    - Authoring hints, reminders, placeholder instructions, or URLs to be replaced are
-     not content — flag them as low-priority findings and suggest converting to
+     not content. Flag them as low-priority findings and suggest converting to
      visible text or removing the comment entirely
 
 When reporting findings, order them by ADR numbering. Separate each ADR section with `---`.
 Valid severity labels are `[high]` and `[low]`.
 
-ALWAYS use the following format for each ADR with findings — do NOT use tables or any other
+ALWAYS use the following format for each ADR with findings. Do NOT use tables or any other
 structure:
 
 <output-format>
